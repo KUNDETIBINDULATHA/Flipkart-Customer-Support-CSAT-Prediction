@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Flipkart Customer Support CSAT Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Flipkart Customer Support CSAT Prediction</h1>
+
+<p class="subtitle">
+    Machine Learning Based Customer Satisfaction Prediction System
+</p>
+
+<p>
+    Enter customer support details to predict the CSAT score.
+</p>
+
+    <form method="POST">
+
+        <label>Category:</label>
+
+<select name="category" required>
+    <option value="">Select Category</option>
+    <option value="Product Queries">Product Queries</option>
+    <option value="Order Related">Order Related</option>
+    <option value="Returns">Returns</option>
+    <option value="Cancellation">Cancellation</option>
+    <option value="Shopzilla Related">Shopzilla Related</option>
+    <option value="Payments related">Payments related</option>
+    <option value="Refund Related">Refund Related</option>
+    <option value="Feedback">Feedback</option>
+    <option value="Offers & Cashback">Offers & Cashback</option>
+    <option value="Onboarding related">Onboarding related</option>
+    <option value="Others">Others</option>
+    <option value="App/website">App/website</option>
+</select>
+
+<br><br>
+       <label>Sub-category:</label>
+
+<select name="sub_category" required>
+    <option value="">Select Sub-category</option>
+
+    <option value="Life Insurance">Life Insurance</option>
+    <option value="Product Specific Information">Product Specific Information</option>
+    <option value="Installation/demo">Installation/demo</option>
+    <option value="Reverse Pickup Enquiry">Reverse Pickup Enquiry</option>
+    <option value="Not Needed">Not Needed</option>
+    <option value="Fraudulent User">Fraudulent User</option>
+    <option value="Exchange / Replacement">Exchange / Replacement</option>
+    <option value="Missing">Missing</option>
+    <option value="General Enquiry">General Enquiry</option>
+    <option value="Return request">Return request</option>
+    <option value="Delayed">Delayed</option>
+    <option value="Service Centres Related">Service Centres Related</option>
+    <option value="Payment related Queries">Payment related Queries</option>
+    <option value="Order status enquiry">Order status enquiry</option>
+    <option value="Return cancellation">Return cancellation</option>
+    <option value="Unable to track">Unable to track</option>
+    <option value="Seller Cancelled Order">Seller Cancelled Order</option>
+    <option value="Wrong">Wrong</option>
+    <option value="Invoice request">Invoice request</option>
+    <option value="Priority delivery">Priority delivery</option>
+    <option value="Refund Related Issues">Refund Related Issues</option>
+    <option value="Signup Issues">Signup Issues</option>
+    <option value="Online Payment Issues">Online Payment Issues</option>
+    <option value="Technician Visit">Technician Visit</option>
+    <option value="UnProfessional Behaviour">UnProfessional Behaviour</option>
+    <option value="Damaged">Damaged</option>
+    <option value="Product related Issues">Product related Issues</option>
+    <option value="Refund Enquiry">Refund Enquiry</option>
+    <option value="Customer Requested Modifications">Customer Requested Modifications</option>
+    <option value="Instant discount">Instant discount</option>
+    <option value="Card/EMI">Card/EMI</option>
+    <option value="Shopzila Premium Related">Shopzila Premium Related</option>
+    <option value="Account updation">Account updation</option>
+    <option value="COD Refund Details">COD Refund Details</option>
+    <option value="Seller onboarding">Seller onboarding</option>
+    <option value="Order Verification">Order Verification</option>
+    <option value="Other Cashback">Other Cashback</option>
+    <option value="Call disconnected">Call disconnected</option>
+    <option value="Wallet related">Wallet related</option>
+    <option value="PayLater related">PayLater related</option>
+    <option value="Call back request">Call back request</option>
+    <option value="Other Account Related Issues">Other Account Related Issues</option>
+    <option value="App/website Related">App/website Related</option>
+    <option value="Affiliate Offers">Affiliate Offers</option>
+    <option value="Issues with Shopzilla App">Issues with Shopzilla App</option>
+    <option value="Billing Related">Billing Related</option>
+    <option value="Warranty related">Warranty related</option>
+    <option value="Others">Others</option>
+    <option value="e-Gift Voucher">e-Gift Voucher</option>
+    <option value="Shopzilla Rewards">Shopzilla Rewards</option>
+    <option value="Unable to Login">Unable to Login</option>
+    <option value="Non Order related">Non Order related</option>
+    <option value="Service Center - Service Denial">Service Center - Service Denial</option>
+    <option value="Payment pending">Payment pending</option>
+    <option value="Policy Related">Policy Related</option>
+    <option value="Self-Help">Self-Help</option>
+    <option value="Commission related">Commission related</option>
+
+</select>
+
+<br><br>
+        <label>Channel:</label>
+
+<select name="channel_name" required>
+    <option value="">Select Channel</option>
+    <option value="Outcall">Outcall</option>
+    <option value="Inbound">Inbound</option>
+    <option value="Email">Email</option>
+</select>
+
+<br><br>
+
+       <label>Product Category:</label>
+
+<select name="product_category" required>
+    <option value="">Select Product Category</option>
+    <option value="LifeStyle">LifeStyle</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Mobile">Mobile</option>
+    <option value="Home Appliences">Home Appliences</option>
+    <option value="Furniture">Furniture</option>
+    <option value="Home">Home</option>
+    <option value="Books & General merchandise">Books & General merchandise</option>
+    <option value="GiftCard">GiftCard</option>
+    <option value="Affiliates">Affiliates</option>
+</select>
+
+<br><br>
+        <label>Item Price:</label>
+        <input type="number" name="item_price" required>
+        <br><br>
+
+        <label>Handling Time:</label>
+        <input type="number" name="handling_time" required>
+        <br><br>
+
+       <label>Agent Name:</label>
+
+<select name="agent_name" required>
+    <option value="">Select Agent</option>
+
+    <option value="Richard Buchanan">Richard Buchanan</option>
+    <option value="Vicki Collins">Vicki Collins</option>
+    <option value="Duane Norman">Duane Norman</option>
+    <option value="Patrick Flores">Patrick Flores</option>
+    <option value="Christopher Sanchez">Christopher Sanchez</option>
+    <option value="Desiree Newton">Desiree Newton</option>
+    <option value="Shannon Hicks">Shannon Hicks</option>
+    <option value="Laura Smith">Laura Smith</option>
+    <option value="David Smith">David Smith</option>
+    <option value="Tabitha Ayala">Tabitha Ayala</option>
+    <option value="Carla Morgan">Carla Morgan</option>
+    <option value="Stanley Hogan">Stanley Hogan</option>
+    <option value="Timothy Scott">Timothy Scott</option>
+    <option value="Mark Wilson">Mark Wilson</option>
+    <option value="Mark Black">Mark Black</option>
+    <option value="Amy Mendez">Amy Mendez</option>
+    <option value="Jennifer May">Jennifer May</option>
+    <option value="Ryan Thompson">Ryan Thompson</option>
+    <option value="David Butler">David Butler</option>
+    <option value="Stephen Morris">Stephen Morris</option>
+
+</select>
+
+<br><br>
+       <label>Supervisor:</label>
+
+<select name="supervisor" required>
+    <option value="">Select Supervisor</option>
+
+    <option value="Mason Gupta">Mason Gupta</option>
+    <option value="Dylan Kim">Dylan Kim</option>
+    <option value="Jackson Park">Jackson Park</option>
+    <option value="Olivia Wang">Olivia Wang</option>
+    <option value="Austin Johnson">Austin Johnson</option>
+    <option value="Emma Park">Emma Park</option>
+    <option value="Aiden Patel">Aiden Patel</option>
+    <option value="Evelyn Kimura">Evelyn Kimura</option>
+    <option value="Nathan Patel">Nathan Patel</option>
+    <option value="Amelia Tanaka">Amelia Tanaka</option>
+    <option value="Harper Wong">Harper Wong</option>
+    <option value="Zoe Yamamoto">Zoe Yamamoto</option>
+    <option value="Scarlett Chen">Scarlett Chen</option>
+    <option value="Sophia Sato">Sophia Sato</option>
+    <option value="Wyatt Kim">Wyatt Kim</option>
+    <option value="Logan Lee">Logan Lee</option>
+    <option value="Mia Patel">Mia Patel</option>
+    <option value="William Park">William Park</option>
+    <option value="Emily Yamashita">Emily Yamashita</option>
+    <option value="Madison Kim">Madison Kim</option>
+
+</select>
+
+<br><br>
+        <label>Manager:</label>
+
+<select name="manager" required>
+    <option value="">Select Manager</option>
+
+    <option value="Jennifer Nguyen">Jennifer Nguyen</option>
+    <option value="Michael Lee">Michael Lee</option>
+    <option value="William Kim">William Kim</option>
+    <option value="John Smith">John Smith</option>
+    <option value="Olivia Tan">Olivia Tan</option>
+    <option value="Emily Chen">Emily Chen</option>
+
+</select>
+
+<br><br>
+       <label>Tenure Bucket:</label>
+
+<select name="tenure_bucket" required>
+    <option value="">Select Tenure Bucket</option>
+
+    <option value="On Job Training">On Job Training</option>
+    <option value="0-30">0-30</option>
+    <option value="31-60">31-60</option>
+    <option value="61-90">61-90</option>
+    <option value=">90">&gt;90</option>
+
+</select>
+
+<br><br>
+      <label>Agent Shift:</label>
+
+<select name="agent_shift" required>
+    <option value="">Select Agent Shift</option>
+
+    <option value="Morning">Morning</option>
+    <option value="Evening">Evening</option>
+    <option value="Split">Split</option>
+    <option value="Afternoon">Afternoon</option>
+    <option value="Night">Night</option>
+
+</select>
+
+<br><br>
+
+              <button type="submit">Predict CSAT</button>
+
+              <button type="reset">Clear Form</button>
+
+    </form>
+
+      {% if prediction is not none %}
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <p>
+            Predicted CSAT Score:
+            <strong>{{ prediction }}/5</strong>
+        </p>
+
+        <p>
+            This score represents the predicted customer satisfaction
+            based on the support details entered above.
+        </p>
+
+    </div>
+
+{% endif %}
+
+    </div>
+
+<footer>
+    <p>Flipkart Customer Support CSAT Prediction</p>
+    <p>Machine Learning Project</p>
+</footer>
+
+</body>
+
+</html>
